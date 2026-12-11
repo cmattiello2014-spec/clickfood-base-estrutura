@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "serviceModes": [
+    {
+      "id": "delivery",
+      "label": "Delivery (entrega)",
+      "checkoutValue": "Delivery",
+      "requiresAddress": true,
+      "requiresTable": false
+    },
+    {
+      "id": "table",
+      "label": "Local (mesa)",
+      "checkoutValue": "Local",
+      "requiresAddress": false,
+      "requiresTable": true
+    },
+    {
+      "id": "pickup",
+      "label": "Retirada no balcão",
+      "checkoutValue": "Retirada",
+      "requiresAddress": false,
+      "requiresTable": false
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": "pix",
+      "label": "PIX",
+      "checkoutValue": "PIX",
+      "requiresPixKey": true
+    },
+    {
+      "id": "card",
+      "label": "Cartão",
+      "checkoutValue": "Cartão",
+      "message": "Pagamento no recebimento do pedido"
+    },
+    {
+      "id": "cash",
+      "label": "Dinheiro",
+      "checkoutValue": "Dinheiro",
+      "supportsChange": true
+    }
+  ],
+  "customerFields": [
+    {
+      "name": "name",
+      "label": "Nome completo",
+      "type": "text",
+      "required": true,
+      "maxLength": 120
+    },
+    {
+      "name": "phone",
+      "label": "WhatsApp",
+      "type": "tel",
+      "required": true,
+      "maxLength": 30
+    },
+    {
+      "name": "street",
+      "label": "Rua",
+      "requiredFor": [
+        "delivery"
+      ],
+      "maxLength": 150
+    },
+    {
+      "name": "number",
+      "label": "Número",
+      "requiredFor": [
+        "delivery"
+      ],
+      "supportsNoNumber": true,
+      "maxLength": 20
+    },
+    {
+      "name": "district",
+      "label": "Bairro e cidade",
+      "requiredFor": [
+        "delivery"
+      ],
+      "maxLength": 150
+    },
+    {
+      "name": "complement",
+      "label": "Complemento",
+      "required": false,
+      "maxLength": 100
+    },
+    {
+      "name": "reference",
+      "label": "Referência",
+      "requiredWhen": "noNumber",
+      "maxLength": 300
+    },
+    {
+      "name": "table",
+      "label": "Mesa",
+      "requiredFor": [
+        "table"
+      ],
+      "maxLength": 4
+    }
+  ],
+  "tracking": {
+    "enabled": true,
+    "visibleToCustomer": true,
+    "refreshSeconds": 15
+  },
+  "printing": {
+    "kitchen": {
+      "trigger": "new-to-preparing",
+      "copies": 2
+    },
+    "delivery": {
+      "trigger": "delivery-to-out-for-delivery",
+      "copies": 1
+    }
+  }
+}

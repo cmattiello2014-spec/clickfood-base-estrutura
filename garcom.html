@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex,nofollow"><meta name="description" content="Aplicativo interno para pedidos do salão do ClickFood.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171513">
+<title>Pedidos do Garçom · ClickFood</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="css/garcom.css?v=20261211-final">
+</head>
+<body data-page="waiter">
+<header class="bar"><a class="back" href="./" aria-label="Voltar ao cardápio">‹</a><img data-brand-logo src="assets/clickfood-logo.png" alt="ClickFood"><div><strong>Pedidos do garçom</strong><small>Envio direto para a central</small></div><button type="button" class="waiter-logout" id="waiterLogout" hidden>Sair</button><span class="live"><i></i> online</span></header>
+<section class="waiter-login" id="waiterLogin"><form id="waiterLoginForm"><span class="eyebrow">ACESSO AO SALÃO</span><h1>Entrar no app do garçom</h1><p>Use o nome cadastrado e sua senha de seis dígitos.</p><label>Nome e sobrenome<input id="waiterLoginName" autocomplete="username" maxlength="80" required placeholder="Ex.: João da Silva"></label><label>Senha de acesso<input id="waiterLoginPin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="current-password" required placeholder="000000"></label><button type="submit" id="waiterLoginSubmit">Entrar</button><p id="waiterLoginStatus" class="status" role="alert"></p></form></section>
+<main id="waiterApp" hidden>
+<section class="intro"><div><span class="eyebrow">ATENDIMENTO NO SALÃO</span><h1>Monte o pedido<br><em>da mesa.</em></h1><p>Escolha os produtos e envie para a cozinha. A conta fica registrada no número da mesa.</p></div></section>
+<section class="order-info" aria-label="Identificação do pedido"><label>Garçom<input id="waiter" maxlength="80" readonly required></label><label>Mesa<input id="table" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required placeholder="Ex.: 05"></label><label>Nome do cliente<input id="customer" maxlength="120" required placeholder="Nome de quem pediu"></label></section>
+<div class="open-tables-action"><button id="showOpenTables" type="button" class="neutral-button">Mesas abertas</button></div>
+<dialog id="openTablesDialog" class="open-tables-dialog" aria-labelledby="openTablesTitle"><div class="dialog-head"><div><span class="eyebrow">SALÃO</span><h2 id="openTablesTitle">Mapa de mesas</h2></div><button id="closeOpenTables" type="button" class="neutral-button">Voltar</button></div><label class="table-map-search">Buscar mesa ou cliente<input id="waiterTableSearch" type="search" placeholder="Ex.: mesa 02 ou Carlos"></label><div class="table-map-legend"><span><i class="free-dot"></i>Livres</span><span><i class="occupied-dot"></i>Ocupadas</span><span><i class="payment-dot"></i>Abertas</span></div><p id="openTablesStatus" class="status" role="status"></p><div id="waiterOpenTables" class="waiter-open-tables table-map-grid"></div></dialog>
+<section class="menu-head"><div><span class="eyebrow">CARDÁPIO</span><h2>O que vamos servir?</h2></div><input id="search" type="search" placeholder="Buscar produto" aria-label="Buscar produto"></section>
+<nav id="categories" class="categories" aria-label="Categorias do cardápio"></nav>
+<section id="products" class="products" aria-live="polite"></section>
+<section class="notes"><label for="notes">Observações do pedido <small>(opcional)</small></label><textarea id="notes" maxlength="400" rows="3" placeholder="Ex.: pizza sem cebola, dividir a conta"></textarea></section>
+<p id="status" class="status" role="status"></p>
+</main>
+<div class="order-dock"><div><small id="itemCount">0 itens</small><strong id="total">R$ 0,00</strong></div><button id="send" disabled>Enviar para a cozinha <span>→</span></button></div>
+<dialog id="success"><div class="success-icon">✓</div><span class="eyebrow">PEDIDO ENVIADO</span><h2 id="successTitle">Pedido recebido!</h2><p id="successText"></p><button id="newOrder">Fazer outro pedido nesta mesa</button></dialog>
+<script src="config/clickfood-config.js"></script><script src="js/brand-config.js?v=clickfood-base"></script><script src="js/api-client.js?v=clickfood-base"></script>
+<script type="module" src="js/garcom.js?v=clickfood-base"></script>
+</body></html>
+
+
+
+

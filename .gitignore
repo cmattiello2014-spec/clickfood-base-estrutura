@@ -1,0 +1,12 @@
+# Segredos e saídas locais
+.env
+.env.*
+!.env.example
+.dev.vars
+wrangler.toml.local
+node_modules/
+.wrangler/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
