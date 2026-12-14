@@ -1,0 +1,16 @@
+{
+  "serviceModes": [
+    "delivery",
+    "pickup",
+    "table"
+  ],
+  "deliveryFeeCents": 0,
+  "openingHours": [
+    {
+      "day": "Mon",
+      "open": true,
+      "from": "18:00",
+      "to": "23:00"
+    }
+  ]
+}

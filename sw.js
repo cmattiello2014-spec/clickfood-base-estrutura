@@ -1,4 +1,4 @@
-const CACHE='clickfood-base-v2';
+const CACHE='clickfood-padrao-v1';
 const SHELL=['./','./index.html','./admin.html','./garcom.html','./config/clickfood-config.js','./js/brand-config.js','./js/api-client.js','./js/menu.js','./js/install-guide.js','./js/catalog-data.js','./js/panel-auth.js','./js/panel.js','./js/garcom.js','./css/site.css','./css/panel.css','./css/garcom.css','./manifest.webmanifest','./icon.svg','./assets/icon.svg','./assets/clickfood-logo.png','./assets/clickfood-mascote.png','./assets/order-alert.mp3'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('clickfood-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
