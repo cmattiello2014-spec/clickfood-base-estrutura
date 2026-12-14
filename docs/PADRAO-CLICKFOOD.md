@@ -18,3 +18,10 @@ pedidos, cadastros, valores, fotos, segredos ou bancos de outra loja.
 4. Ative apenas os canais da loja. Pix manual, cartão no recebimento e dinheiro não são checkout online; pagamento automático futuro é uma integração separada.
 5. Confira fechamento da loja e edição de produto com loja fechada. Depois teste: carrinho novo e salvo; preço e frete alterados; duplo clique no envio; aviso sem recarregar; aviso abrindo o pedido correspondente; fechamento de mesa quando habilitado; comanda física no aceite/preparo e etiqueta física ao despachar. Nenhum pedido real sem combinar o teste.
 6. Só publique depois de validar as permissões da equipe, a separação dos bancos e os testes físicos. Avise explicitamente o que foi testado em produção e o que só foi simulado.
+
+
+## Acompanhamento ilustrado do pedido
+
+Use `js/tracking-journey.js`, `css/tracking-journey.css` e `assets/clickfood-entregador.svg` na janela de acompanhamento. Chame `ClickFoodJourney.render(order)` com `status` e `mode` normalizados pelo cardápio. Delivery mostra Recebido → Em preparo → Saiu para entrega → Entregue e desloca o motoboy entre etapas; retirada mostra Pronto para retirada, sem motoboy. Cancelamento tem caminho próprio.
+
+O avanço usa exclusivamente o estado entregue pela API de cada loja. Não inclui GPS, localização, rota, prazo estimado ou botão de simulação. Para adaptar sites já publicados, mantenha seus acessos, tokens, endpoints e regras; reaproveite só a apresentação e teste um pedido fictício antes de publicar.
